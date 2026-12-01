@@ -128,12 +128,17 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 })();
 
 // ─── DIVISI CAROUSEL (INFINITE LOOP) ───
-(function () {
-  const track = document.getElementById('divisiTrack');
+// Perubahan: dijadikan fungsi supaya bisa dipakai untuk tiap periode (25/26 dan 26/27)
+const divisiCarousels = {};
+
+function initDivisiCarousel(period, trackId, dotsId, prevId, nextId) {
+  const track = document.getElementById(trackId);
+  const dotsContainer = document.getElementById(dotsId);
+  const prevBtn = document.getElementById(prevId);
+  const nextBtn = document.getElementById(nextId);
+  if (!track || !dotsContainer || !prevBtn || !nextBtn) return;
+
   const origCards = Array.from(track.querySelectorAll('.divisi-card'));
-  const dotsContainer = document.getElementById('carouselDots');
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
   const total = origCards.length;
 
   // Clone cards before and after for seamless loop
@@ -199,7 +204,6 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     // Perubahan: abaikan transisi milik card di dalam track, hanya hitung transisi track itu sendiri
     if (e.target !== track) return;
     isTransitioning = false;
-    const cloneTotal = total * 3;
     if (current < total) {
       goTo(current + total, false);
     } else if (current >= total * 2) {
@@ -223,9 +227,9 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     c.addEventListener('click', () => {
       if (!isTransitioning) {
         if (c.classList.contains('active')) {
-          // Already active — open detail page
+          // Already active — open detail page (sesuai periode carousel ini)
           const realIdx = ((current % total) + total) % total;
-          openDivisiPage(realIdx);
+          openDivisiPage(realIdx, period);
         } else {
           goTo(i);
         }
@@ -245,20 +249,36 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   // Init — no animation on first render
   goTo(current, false);
 
-  // Perubahan: Ketika link divisi di footer di klik, langsung ke divisi tersebut
-  window.goToDivisi = function (realIdx) {
-    if (realIdx < 0 || realIdx >= total) return;
-    if (window.setDivisiPeriod) window.setDivisiPeriod('2024-2025'); // carousel ini milik periode 2024/2025
-    isTransitioning = false;          // jangan sampai terkunci kalau animasi sedang berjalan
-    goTo(total + realIdx, false);     // pindah langsung tanpa animasi
+  divisiCarousels[period] = {
+    goToReal(realIdx) {
+      if (realIdx < 0 || realIdx >= total) return;
+      isTransitioning = false;      // jangan sampai terkunci kalau animasi sedang berjalan
+      goTo(total + realIdx, false); // pindah langsung tanpa animasi
+    }
   };
+}
 
-  document.querySelectorAll('[data-divisi]').forEach(link => {
-    link.addEventListener('click', () => {
-      window.goToDivisi(Number(link.dataset.divisi));
-    });
+initDivisiCarousel('2025-2026', 'divisiTrack', 'carouselDots', 'prevBtn', 'nextBtn');
+initDivisiCarousel('2026-2027', 'divisiTrack2627', 'carouselDots2627', 'prevBtn2627', 'nextBtn2627');
+
+// Perubahan: Ketika link divisi di footer di klik, langsung ke divisi tersebut (pada periode yang sedang dipilih)
+window.goToDivisi = function (realIdx) {
+  const activeOpt = document.querySelector('.period-option.active');
+  const period = activeOpt ? activeOpt.dataset.period : '2025-2026';
+  if (period === '2026-2027') {
+    // 26/27 tanpa Konsumsi: Konsum -> tidak ada, Dana & Perkap geser ke index 5
+    if (realIdx === 5) return;
+    if (realIdx === 6) realIdx = 5;
+  }
+  if (window.setDivisiPeriod) window.setDivisiPeriod(period);
+  if (divisiCarousels[period]) divisiCarousels[period].goToReal(realIdx);
+};
+
+document.querySelectorAll('[data-divisi]').forEach(link => {
+  link.addEventListener('click', () => {
+    window.goToDivisi(Number(link.dataset.divisi));
   });
-})();
+});
 
 // ─── DIVISI PERIOD SWITCHER (DROPDOWN) ───
 (function () {
@@ -325,105 +345,158 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 const divisiData = {
   0: {
     emoji: '⚙️',
-    image: 'images/divisi/ketuawakil.jpg',
+    image: 'images/divisi/25-26/ketuawakil.jpg',
     name: 'BPI',
     full: 'Badan Pengurus Inti',
     badge: 'Pengawasan & Evaluasi',
     desc: 'Badan Pengurus Inti (BPI) bertugas memastikan seluruh tata kelola organisasi berjalan dengan transparan, akuntabel, dan sesuai dengan nilai serta regulasi yang telah ditetapkan. BPI menjadi garda terdepan dalam menjaga integritas dan profesionalisme Informatics Community.',
     tasks: ['Mengawasi jalannya kegiatan organisasi', 'Melakukan evaluasi program kerja secara berkala', 'Memastikan kepatuhan terhadap AD/ART organisasi', 'Memberikan rekomendasi perbaikan tata kelola', 'Menjaga transparansi laporan keuangan', 'Mediasi konflik internal organisasi'],
     members: [
-      { name: 'Ketua', role: 'Ketua', image: 'images/members/Ketua.png' },
-      { name: 'Wakil Ketua', role: 'Wakil Ketua', image: 'images/members/Wakil.png' },
-      { name: 'Sekretaris 1', role: 'Sekretaris 1', image: 'images/members/Sekretaris 1.png' },
-      { name: 'Sekretaris 2', role: 'Sekretaris 2', image: 'images/members/Sekretaris 2.png' },
-      { name: 'Bendahara 1', role: 'Bendahara 1', image: 'images/members/Bendahara 1.png' },
-      { name: 'Bendahara 2', role: 'Bendahara 2', image: 'images/members/Bendahara 2.png' }
+      { name: 'Ketua', role: 'Ketua', image: 'images/members/25-26/Ketua.png' },
+      { name: 'Wakil Ketua', role: 'Wakil Ketua', image: 'images/members/25-26/Wakil.png' },
+      { name: 'Sekretaris 1', role: 'Sekretaris 1', image: 'images/members/25-26/Sekretaris 1.png' },
+      { name: 'Sekretaris 2', role: 'Sekretaris 2', image: 'images/members/25-26/Sekretaris 2.png' },
+      { name: 'Bendahara 1', role: 'Bendahara 1', image: 'images/members/25-26/Bendahara 1.png' },
+      { name: 'Bendahara 2', role: 'Bendahara 2', image: 'images/members/25-26/Bendahara 2.png' }
     ]
   },
   1: {
     emoji: '🎯',
-    image: 'images/divisi/acara.jpg',
+    image: 'images/divisi/25-26/acara.jpg',
     name: 'ACARA',
     full: 'Divisi Acara',
     badge: 'Event & Program',
     desc: 'Divisi Acara bertanggung jawab merancang, mengelola, dan menjalankan seluruh rangkaian kegiatan dan event organisasi agar berjalan terstruktur, tepat waktu, dan berkesan bagi semua peserta. Dari seminar hingga kompetisi, Divisi Acara menjadi motor penggerak program-program unggulan IC.',
     tasks: ['Perencanaan dan konsep acara', 'Koordinasi teknis pelaksanaan event', 'Manajemen timeline kegiatan', 'Briefing dan koordinasi antar divisi', 'Evaluasi pasca kegiatan', 'Pengembangan format acara baru'],
     members: [
-      { name: 'Koordinator Acara', role: 'Koordinator', image: 'images/members/Div. Acara.png' },
-      { name: 'Anggota Acara 1', role: 'Staff Acara', image: 'images/members/Div. Acara (3).png' },
-      { name: 'Anggota Acara 2', role: 'Staff Acara', image: 'images/members/Div. Acara (5).png' },
-      { name: 'Anggota Acara 3', role: 'Staff Acara', image: 'images/members/Div. Acara (7).png' }
+      { name: 'Koordinator Acara', role: 'Koordinator', image: 'images/members/25-26/Div. Acara.png' },
+      { name: 'Anggota Acara 1', role: 'Staff Acara', image: 'images/members/25-26/Div. Acara (3).png' },
+      { name: 'Anggota Acara 2', role: 'Staff Acara', image: 'images/members/25-26/Div. Acara (5).png' },
+      { name: 'Anggota Acara 3', role: 'Staff Acara', image: 'images/members/25-26/Div. Acara (7).png' }
     ]
   },
   2: {
     emoji: '📡',
-    image: 'images/divisi/humas.jpg',
+    image: 'images/divisi/25-26/humas.jpg',
     name: 'HUMAS',
     full: 'Hubungan Masyarakat',
     badge: 'Relasi & Komunikasi',
     desc: 'Divisi Hubungan Masyarakat (HUMAS) bertugas membangun dan menjaga relasi yang kuat dengan pihak eksternal, mitra strategis, institusi pendidikan, serta komunitas lain di luar organisasi. HUMAS menjadi wajah IC dalam menjalin kolaborasi dan kemitraan yang berdampak positif.',
     tasks: ['Menjalin kerjasama dengan mitra eksternal', 'Koordinasi dengan kampus dan institusi', 'Membangun jaringan antar komunitas', 'Outreach dan rekrutmen anggota baru', 'Representasi IC di forum eksternal', 'Pengelolaan MoU dan kerjasama'],
     members: [
-      { name: 'Koordinator Humas', role: 'Koordinator', image: 'images/members/Div. Humas.png' },
-      { name: 'Anggota Humas', role: 'Staff Humas', image: 'images/members/Div. Humas (3).png' }
+      { name: 'Koordinator Humas', role: 'Koordinator', image: 'images/members/25-26/Div. Humas.png' },
+      { name: 'Anggota Humas', role: 'Staff Humas', image: 'images/members/25-26/Div. Humas (3).png' }
     ]
   },
   3: {
     emoji: '💡',
-    image: 'images/divisi/keilmuan.jpg',
+    image: 'images/divisi/25-26/keilmuan.jpg',
     name: 'KEILMUAN',
     full: 'Divisi Keilmuan',
     badge: 'Edukasi & Riset',
     desc: 'Divisi Keilmuan mendorong pengembangan ilmu pengetahuan dan kompetensi teknis anggota melalui diskusi ilmiah, pelatihan terstruktur, dan program akademik berkualitas. Divisi ini menjadi pusat pertumbuhan intelektual dan riset di lingkungan Informatics Community.',
     tasks: ['Menyelenggarakan workshop teknis', 'Program mentoring akademik', 'Diskusi ilmiah rutin (sharing session)', 'Kompetisi dan olimpiade internal', 'Pengembangan kurikulum pelatihan', 'Riset dan kajian teknologi terkini'],
     members: [
-      { name: 'Koordinator Keilmuan', role: 'Koordinator', image: 'images/members/Div. Keilmuan.png' },
-      { name: 'Anggota Keilmuan 1', role: 'Staff Keilmuan', image: 'images/members/Div. Keilmuan (3).png' },
-      { name: 'Anggota Keilmuan 2', role: 'Staff Keilmuan', image: 'images/members/Div. Keilmuan (5).png' }
+      { name: 'Koordinator Keilmuan', role: 'Koordinator', image: 'images/members/25-26/Div. Keilmuan.png' },
+      { name: 'Anggota Keilmuan 1', role: 'Staff Keilmuan', image: 'images/members/25-26/Div. Keilmuan (3).png' },
+      { name: 'Anggota Keilmuan 2', role: 'Staff Keilmuan', image: 'images/members/25-26/Div. Keilmuan (5).png' }
     ]
   },
   4: {
     emoji: '📸',
-    image: 'images/divisi/publidok.jpg',
+    image: 'images/divisi/25-26/publidok.jpg',
     name: 'PUBLIDOK',
     full: 'Publikasi & Dokumentasi',
     badge: 'Konten & Media',
     desc: 'Divisi Publikasi dan Dokumentasi (PUBLIDOK) mengelola seluruh konten digital, publikasi media sosial, serta mendokumentasikan setiap kegiatan organisasi secara profesional and kreatif. PUBLIDOK memastikan jejak dan identitas IC tersebar luas di dunia digital.',
     tasks: ['Desain konten media sosial', 'Fotografi dan videografi kegiatan', 'Pengelolaan akun sosial media IC', 'Produksi konten kreatif & reels', 'Pembuatan poster dan materi promosi', 'Arsip dokumentasi digital organisasi'],
     members: [
-      { name: 'Koordinator Publidok', role: 'Koordinator', image: 'images/members/Div. Publidok.png' },
-      { name: 'Anggota Publidok 1', role: 'Staff Publidok', image: 'images/members/Div. Publidok (3).png' },
-      { name: 'Anggota Publidok 2', role: 'Staff Publidok', image: 'images/members/Div. Publidok (5).png' },
-      { name: 'Anggota Publidok 3', role: 'Staff Publidok', image: 'images/members/Div. Publidok (7).png' }
+      { name: 'Koordinator Publidok', role: 'Koordinator', image: 'images/members/25-26/Div. Publidok.png' },
+      { name: 'Anggota Publidok 1', role: 'Staff Publidok', image: 'images/members/25-26/Div. Publidok (3).png' },
+      { name: 'Anggota Publidok 2', role: 'Staff Publidok', image: 'images/members/25-26/Div. Publidok (5).png' },
+      { name: 'Anggota Publidok 3', role: 'Staff Publidok', image: 'images/members/25-26/Div. Publidok (7).png' }
     ]
   },
   5: {
     emoji: '🍽️',
-    image: 'images/divisi/konsumsi.jpg',
+    image: 'images/divisi/25-26/konsumsi.jpg',
     name: 'KONSUM',
     full: 'Divisi Konsumsi',
     badge: 'Logistik & Layanan',
     desc: 'Divisi Konsumsi memastikan kebutuhan konsumsi setiap kegiatan organisasi terpenuhi dengan baik, terencana, dan efisien. Divisi ini bekerja keras di balik layar untuk mendukung kelancaran setiap acara dengan memperhatikan kualitas, kuantitas, dan ketepatan waktu penyajian.',
     tasks: ['Perencanaan kebutuhan konsumsi acara', 'Survey dan pemilihan vendor konsumsi', 'Pengelolaan anggaran konsumsi', 'Koordinasi distribusi konsumsi', 'Quality control penyajian makanan', 'Evaluasi kepuasan peserta acara'],
     members: [
-      { name: 'Koordinator Konsumsi', role: 'Koordinator', image: 'images/members/Div. Konsum (1).png' },
-      { name: 'Anggota Konsumsi', role: 'Staff Konsumsi', image: 'images/members/Div. Konsum (2).png' }
+      { name: 'Koordinator Konsumsi', role: 'Koordinator', image: 'images/members/25-26/Div. Konsum (1).png' },
+      { name: 'Anggota Konsumsi', role: 'Staff Konsumsi', image: 'images/members/25-26/Div. Konsum (2).png' }
     ]
   },
   6: {
     emoji: '💰',
-    image: 'images/divisi/perkap.jpg',
+    image: 'images/divisi/25-26/perkap.jpg',
     name: 'DANA & PERKAP',
     full: 'Dana & Perlengkapan',
     badge: 'Dana & Logistik',
     desc: 'Divisi Dana & Perlengkapan bertugas memastikan semua kebutuhan perlengkapan kegiatan tersedia tepat waktu dan sesuai anggaran. Divisi ini menjadi tulang punggung operasional IC.',
     tasks: ['Penggalangan dana', 'Inventaris dan pengadaan perlengkapan', 'Manajemen aset & logistik organisasi', 'Pemeliharaan dan penyiapan sarana kegiatan', 'Koordinasi kebutuhan teknis & perlengkapan acara', 'Pengecekan dan pemeliharaan alat operasional'],
     members: [
-      { name: 'Koordinator Perlengkapan', role: 'Koordinator', image: 'images/members/Div. Perlengkapan.png' },
-      { name: 'Anggota Perlengkapan 1', role: 'Staff Perlengkapan', image: 'images/members/Div. Perlengkapan (3).png' },
-      { name: 'Anggota Perlengkapan 2', role: 'Staff Perlengkapan', image: 'images/members/Div. Perlengkapan (5).png' }
+      { name: 'Koordinator Perlengkapan', role: 'Koordinator', image: 'images/members/25-26/Div. Perlengkapan.png' },
+      { name: 'Anggota Perlengkapan 1', role: 'Staff Perlengkapan', image: 'images/members/25-26/Div. Perlengkapan (3).png' },
+      { name: 'Anggota Perlengkapan 2', role: 'Staff Perlengkapan', image: 'images/members/25-26/Div. Perlengkapan (5).png' }
     ]
   }
+};
+
+const divisiPhotos2627 = {
+  0: 'images/divisi/26-27/bpi.jpeg',
+  1: 'images/divisi/26-27/acara.jpeg',
+  2: 'images/divisi/26-27/humas.jpeg',
+  3: 'images/divisi/26-27/keilmuan.jpeg',
+  4: 'images/divisi/26-27/publidok.jpeg',
+  6: 'images/divisi/26-27/perkap.jpeg'   // data 25/26 index 6 -> index 5 di 26/27
+};
+
+// Perubahan 30 November 2026: Ditambah foto - foto member periode 26/27
+const memberPhotos2627 = {
+  0: ['images/members/26-27/Ketua.jpg', 'images/members/26-27/Wakil.jpg', 'images/members/26-27/Sekretaris 1.jpg', 'images/members/26-27/Sekretaris 2.jpg', 'images/members/26-27/Bendahara.jpg'],
+  1: ['images/members/26-27/Div. Acara (7).jpg', 'images/members/26-27/Div. Acara.jpg', 'images/members/26-27/Div. Acara (2).jpg', 'images/members/26-27/Div. Acara (3).jpg', 'images/members/26-27/Div. Acara (4).jpg', 'images/members/26-27/Div. Acara (5).jpg', 'images/members/26-27/Div. Acara (6).jpg'], 
+  2: ['images/members/26-27/Div. Humas (2).jpg', 'images/members/26-27/Div. Humas.jpg', 'images/members/26-27/Div. Humas (3).jpg'],
+  3: ['images/members/26-27/Div. Keilmuan.jpg', 'images/members/26-27/Div. Keilmuan (2).jpg', 'images/members/26-27/Div. Keilmuan (3).jpg', 'images/members/26-27/Div. Keilmuan (4).jpg'],
+  4: ['images/members/26-27/Div. Publidok (5).jpg', 'images/members/26-27/Div. Publidok.jpg', 'images/members/26-27/Div. Publidok (2).jpg', 'images/members/26-27/Div. Publidok (3).jpg', 'images/members/26-27/Div. Publidok (4).jpg'],
+  5: ['images/members/26-27/Div. Perkap.jpg', 'images/members/26-27/Div. Perkap (2).jpg', 'images/members/26-27/Div. Perkap (3).jpg', 'images/members/26-27/Div. Perkap (4).jpg', 'images/members/26-27/Div. Perkap (5).jpg']
+};
+
+const divisiData2627 = {};
+[0, 1, 2, 3, 4, 6].forEach((srcIdx, newIdx) => {
+  const d = JSON.parse(JSON.stringify(divisiData[srcIdx]));
+  d.image = divisiPhotos2627[srcIdx];
+  // Periode 26/27 hanya punya 1 Bendahara: hapus Bendahara 2, dan Bendahara 1 jadi "Bendahara"
+  d.members = d.members
+    .filter(m => m.name !== 'Bendahara 2')
+    .map(m => m.name === 'Bendahara 1' ? { ...m, name: 'Bendahara', role: 'Bendahara' } : m);
+  // Jumlah anggota mengikuti jumlah foto di memberPhotos2627: jika foto lebih banyak dari anggota,
+  // tambahkan anggota baru (meniru role & pola nama anggota terakhir, mis. "Anggota Acara 3" -> "Anggota Acara 4").
+  const photos2627 = memberPhotos2627[newIdx] || [];
+  while (d.members.length < photos2627.length) {
+    const last = d.members[d.members.length - 1];
+    // Jika nama anggota terakhir belum bernomor (mis. "Anggota Humas"), beri nomor 1 agar seragam
+    if (!/\d+$/.test(last.name)) last.name = `${last.name} 1`;
+    const n = d.members.length;
+    const name = /\d+$/.test(last.name)
+      ? last.name.replace(/\d+$/, String(parseInt(last.name.match(/\d+$/)[0], 10) + 1))
+      : `${last.name} ${n}`;
+    d.members.push({ name, role: last.role });
+  }
+  d.members = d.members.map((m, i) => ({
+    name: m.name,
+    role: m.role,
+    image: (memberPhotos2627[newIdx] && memberPhotos2627[newIdx][i]) || m.image
+  }));
+  divisiData2627[newIdx] = d;
+});
+
+const divisiDataByPeriod = {
+  '2025-2026': divisiData,
+  '2026-2027': divisiData2627
 };
 
 function getMemberInitials(name) {
@@ -567,8 +640,8 @@ function initMemberCarousel(wrapper, startIndex = 0) {
   const overlay = document.getElementById('divisiOverlay');
   const pageContent = document.getElementById('divisiPageContent');
 
-  window.openDivisiPage = function (index) {
-    const d = divisiData[index];
+  window.openDivisiPage = function (index, period = '2025-2026') {
+    const d = (divisiDataByPeriod[period] || divisiData)[index];
     if (!d) return;
     const existingCarousel = pageContent.querySelector('.member-carousel-wrapper');
     if (existingCarousel && existingCarousel._memberResizeHandler) {

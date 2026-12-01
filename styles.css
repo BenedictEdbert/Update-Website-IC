@@ -273,6 +273,42 @@ nav {
   opacity: 0.75;
 }
 
+/* Gambar background hero: tampil penuh, hanya memudar di bagian bawah */
+#home .hero-bg {
+  --hero-bg-dim: 0.2;
+  /* 0 = gambar apa adanya, naikkan jika teks sulit dibaca */
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  /* 78% = titik mulai memudar. Makin kecil, area fade makin tinggi */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, rgba(0, 0, 0, 0) 100%);
+}
+
+#home .hero-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Lapisan tipis warna tema (putih/navy) agar teks tetap terbaca */
+#home .hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--navy);
+  opacity: var(--hero-bg-dim);
+}
+
+/* Gradasi besar di belakang teks dimatikan karena akan menutupi gambar */
+#home .hero-content::before {
+  display: none;
+}
+
 .hero-content {
   position: relative;
   z-index: 1;
@@ -323,7 +359,7 @@ nav {
 
 .title-line {
   display: block;
-  font-size: clamp(2rem, 12vw, 7.5rem);
+  font-size: clamp(2rem, 12vw, 4.5rem);
   font-weight: 800;
   line-height: 1;
   text-transform: uppercase;
@@ -405,12 +441,16 @@ nav {
 }
 
 .btn-hero-join {
+  /* Warna tombol dikunci ke nilai light mode, jadi tampilannya sama di dark mode */
+  --brand-blue: #3b82f6;
+  --brand-blue-dim: #2563eb;
+  --brand-red: #f43f5e;
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 1.1rem 2.8rem;
-  font-size: 1.25rem;
+  padding: 0.8rem 2.4rem;
+  font-size: 0.7rem;
   font-weight: 800;
   font-family: 'Outfit', sans-serif;
   text-decoration: none;
@@ -3046,6 +3086,52 @@ body.loaded .hero-actions {
 .title-word-1,
 .title-word-2 {
   filter: drop-shadow(0 0 10px var(--navy)) drop-shadow(0 0 20px var(--navy));
+}
+
+/* Glow hero: warnanya selalu navy gelap (sama dengan dark mode), baik di light maupun dark mode */
+#home {
+  --hero-glow: #0f172a;
+  /* Warna teks hero: selalu sama dengan dark mode agar terbaca di atas glow navy */
+  --hero-text: #E2E8F0;
+  --hero-text-muted: #94a3b8;
+  --hero-blue: #60a5fa;
+  --hero-red: #fb7185;
+}
+
+#home .title-word-1 {
+  color: var(--hero-text);
+}
+
+#home .title-word-2 {
+  background-image: linear-gradient(90deg, var(--hero-blue), var(--hero-red));
+}
+
+#home .hover-char:hover {
+  color: var(--hero-red);
+}
+
+#home .hero-sub {
+  color: var(--hero-text-muted);
+}
+
+#home .title-word-1,
+#home .title-word-2,
+#home .hero-sub {
+  filter: drop-shadow(0 0 10px var(--hero-glow)) drop-shadow(0 0 20px var(--hero-glow));
+}
+
+@media (max-width: 768px) {
+
+  #home .hero-sub,
+  #home .title-word-1 {
+    filter: none;
+    text-shadow: 0 0 12px var(--hero-glow), 0 0 24px var(--hero-glow);
+  }
+
+  #home .title-word-2 {
+    filter: drop-shadow(0 0 8px var(--hero-glow));
+    text-shadow: none;
+  }
 }
 
 /* Perubahan: Menghilangkan transisi fade pada Mobile */
