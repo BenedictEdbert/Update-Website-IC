@@ -3247,3 +3247,113 @@ body.loaded .hero-actions {
   transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
     text-shadow 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
+
+/* ─── HERO MOBILE: foto tampil utuh + teks tersusun rapi di bawahnya ─── */
+@media (max-width: 768px) {
+
+  /* Foto + teks ditumpuk vertikal dan diletakkan di tengah layar */
+  #home {
+    --hero-overlap: 1.25rem;
+    /* seberapa jauh teks naik menimpa tepi bawah foto yang memudar */
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: 100vh;
+    min-height: 100svh;
+    /* hero minimal setinggi layar, jadi "Tentang Informatics Community" turun dan tidak langsung terlihat.
+       Ganti ke "min-height: 0" jika ingin hero setinggi isinya saja. */
+    padding: 64px 0 2.5rem;
+    /* 64px = tinggi navbar, jadi foto tepat di bawah navbar */
+  }
+
+  /* Foto: lebar penuh layar, tinggi mengikuti rasio asli → tidak ada bagian yang terpotong */
+  #home .hero-bg {
+    position: relative;
+    inset: auto;
+    flex: 0 0 auto;
+    width: 100%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 70%, rgba(0, 0, 0, 0) 100%);
+  }
+
+  #home .hero-bg img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  /* Blok teks: di bawah foto, sedikit menimpa tepi foto yang memudar */
+  #home .hero-content {
+    width: 100%;
+    max-width: 100%;
+    margin: calc(var(--hero-overlap) * -1) 0 0;
+    padding: 0 1.4rem;
+    text-align: center;
+  }
+
+  /* Teks tidak lagi di atas foto, jadi pakai warna tema (terbaca di light & dark) tanpa glow */
+  #home .title-word-1 {
+    color: var(--text);
+  }
+
+  #home .title-word-2 {
+    background-image: linear-gradient(90deg, var(--brand-blue), var(--brand-red));
+  }
+
+  #home .hover-char:hover {
+    color: var(--brand-red);
+  }
+
+  #home .title-word-1,
+  #home .title-word-2,
+  #home .hero-sub {
+    filter: none;
+    text-shadow: none;
+  }
+
+  /* Judul: ukuran mengikuti lebar layar, tiap baris tidak boleh patah di tengah kata */
+  #home .interactive-title {
+    margin-bottom: 1rem;
+    padding-top: 6rem;
+  }
+
+  #home .title-line {
+    font-size: min(50.5vw, 3.5rem);
+    line-height: 1.05;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  /* Subjudul: !important dibutuhkan karena index.html punya inline style (color: white; font-size: 0.8rem) */
+  #home .hero-sub {
+    color: var(--text-muted) !important;
+    font-size: max(0.9rem, 12.5px) !important;
+    line-height: 1.65;
+    max-width: 34em;
+    margin: 0 auto 1.5rem;
+    text-align: center;
+  }
+
+  /* Tombol: ditengah, lebar proporsional, teks terbaca */
+  #home .hero-actions {
+    justify-content: center;
+  }
+
+  #home .btn-hero-join {
+    width: min(100%, 300px);
+    justify-content: center;
+    gap: 10px;
+    padding: 1.95rem 1.5rem;
+    font-size: max(1.5rem, 13px);
+    white-space: nowrap;
+    margin-top: 1rem;
+  }
+
+  #home .btn-hero-join .join-arrow {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+}

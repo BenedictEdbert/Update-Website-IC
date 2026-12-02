@@ -264,7 +264,7 @@ initDivisiCarousel('2026-2027', 'divisiTrack2627', 'carouselDots2627', 'prevBtn2
 // Perubahan: Ketika link divisi di footer di klik, langsung ke divisi tersebut (pada periode yang sedang dipilih)
 window.goToDivisi = function (realIdx) {
   const activeOpt = document.querySelector('.period-option.active');
-  const period = activeOpt ? activeOpt.dataset.period : '2025-2026';
+  const period = activeOpt ? activeOpt.dataset.period : '2026-2027';
   if (period === '2026-2027') {
     // 26/27 tanpa Konsumsi: Konsum -> tidak ada, Dana & Perkap geser ke index 5
     if (realIdx === 5) return;

@@ -117,7 +117,8 @@
         Kami hadir bukan hanya untuk berkumpul, tetapi untuk bertumbuh bersama. Menghubungkan gagasan, memperkuat
         kolaborasi, dan mengubah semangat menjadi karya yang berdampak nyata.
       </p>
-      <div class="hero-actions" id="heroActions">
+      <!-- Jika ingin buka lagi, tinggal di uncomment -->
+      <!-- <div class="hero-actions" id="heroActions">
         <a href="join.html" class="btn-hero-join">
           <div class="sweep"></div>
           <span>Pendaftaran Ditutup</span>
@@ -127,7 +128,7 @@
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
         </a>
-      </div>
+      </div> -->
 
     </div>
   </section>
@@ -258,7 +259,7 @@
         <button type="button" class="period-dropdown-btn" id="periodDropdownBtn" aria-haspopup="listbox"
           aria-expanded="false" aria-controls="periodDropdownMenu">
           <span class="period-dropdown-label">Periode</span>
-          <span class="period-dropdown-value" id="periodDropdownValue">2025/2026</span>
+          <span class="period-dropdown-value" id="periodDropdownValue">2026/2027</span>
           <svg class="period-dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"></polyline>
@@ -266,15 +267,15 @@
         </button>
         <ul class="period-dropdown-menu" id="periodDropdownMenu" role="listbox" aria-labelledby="periodDropdownBtn"
           hidden>
-          <li class="period-option active" role="option" tabindex="-1" aria-selected="true" data-period="2025-2026">
-            2025/2026</li>
-          <li class="period-option" role="option" tabindex="-1" aria-selected="false" data-period="2026-2027">2026/2027
+          <li class="period-option active" role="option" tabindex="-1" aria-selected="true" data-period="2026-2027">
+            2026/2027</li>
+          <li class="period-option" role="option" tabindex="-1" aria-selected="false" data-period="2025-2026">2025/2026
           </li>
         </ul>
       </div>
 
       <!-- PERIODE 2025/2026 -->
-      <div class="period-panel" id="period-2025-2026" role="region" aria-labelledby="periodDropdownBtn">
+      <div class="period-panel" id="period-2025-2026" role="region" aria-labelledby="periodDropdownBtn" hidden>
         <div class="carousel-wrapper reveal">
           <div class="carousel-track-outer">
             <div class="carousel-track" id="divisiTrack">
@@ -389,7 +390,7 @@
 
       <!-- PERIODE 2026/2027 -->
       <!-- Perubahan: Ditambah Anggota Periode 2026/2027 -->
-      <div class="period-panel" id="period-2026-2027" role="region" aria-labelledby="periodDropdownBtn" hidden>
+      <div class="period-panel" id="period-2026-2027" role="region" aria-labelledby="periodDropdownBtn">
         <div class="carousel-wrapper reveal">
           <div class="carousel-track-outer">
             <div class="carousel-track" id="divisiTrack2627">
@@ -528,7 +529,24 @@
           </div>
           <!-- SIDEBAR: Cards lainnya (kanan, bisa scroll) -->
           <div class="events-sidebar">
-            <!-- Card 1: Pizza Hut -->
+            <!-- Perubahan 30 November 2026: Ditambah Event Card Botika -->
+            <!-- Card 4: Botika -->
+            <div class="event-card reveal" style="cursor: pointer;"
+              onclick="changeFeaturedEvent('images/events/recap_ptbotika_rev2.mp4', '2026', 'Selesai', 'past', 'Seminar AI Chatbot Bersama PT Botika', 'Seminar mengenal Omni Channel Chatbot bersama PT Botika dan workshop bersama para penonton untuk membuat AI Chatbot dan AI Voice Chat.')">
+              <div class="event-thumb" style="overflow: hidden; padding: 0;">
+                <img loading="lazy" decoding="async" src="images/events/botika.png" alt="Botika"
+                  style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <div class="event-body">
+                <div class="event-meta">
+                  <span>2026</span>
+                  <span class="event-status past">Selesai</span>
+                </div>
+                <div class="event-title">Seminar AI Chatbot PT Botika</div>
+                <div class="event-desc">Mengenal Omni Channel Chatbot bersama PT Botika.</div>
+              </div>
+            </div>
+            <!-- Card 3: Pizza Hut -->
             <div class="event-card reveal" style="cursor: pointer;"
               onclick="changeFeaturedEvent('images/events/pizzahutphi.mp4', '2026', 'Selesai', 'past', 'Seminar Tech & Talk: Pizza Hut Indonesia', 'Seminar Tech & Talk &quot;Build Apps, Build Yourself&quot; bersama Pizza Hut Indonesia — berbagi pengetahuan tentang teknologi dan industri untuk mempersiapkan mahasiswa menghadapi tantangan dunia kerja digital.')">
               <div class="event-thumb" style="overflow: hidden; padding: 0;">
@@ -562,7 +580,7 @@
                 <div class="event-desc">Pameran dan lokakarya teknologi AI dari AORUS.</div>
               </div>
             </div>
-            <!-- Card 3: Wadhwani -->
+            <!-- Card 1: Wadhwani -->
             <div class="event-card reveal" style="cursor: pointer;"
               onclick="changeFeaturedEvent('images/events/wadhwani.mp4', '2025', 'Selesai', 'past', 'Seminar Soft Skill bersama Wadhwani Foundation', 'Seminar pengembangan soft skill di bidang Teknologi Informasi, bekerja sama dengan Wadhwani Foundation. Dirancang khusus agar mahasiswa lebih siap menghadapi tantangan dunia kerja dengan kemampuan non-teknis yang solid.')">
               <div class="event-thumb" style="overflow: hidden; padding: 0;">
@@ -577,23 +595,6 @@
                 </div>
                 <div class="event-title">Seminar Soft Skill Wadhwani</div>
                 <div class="event-desc">Pengembangan soft skill TI bersama Wadhwani Foundation.</div>
-              </div>
-            </div>
-            <!-- Perubahan 30 November 2026: Ditambah Event Card Botika -->
-            <!-- Card 4: Botika -->
-            <div class="event-card reveal" style="cursor: pointer;"
-              onclick="changeFeaturedEvent('images/events/recap_ptbotika_rev2.mp4', '2026', 'Selesai', 'past', 'Seminar AI Chatbot Bersama PT Botika', 'Seminar mengenal Omni Channel Chatbot bersama PT Botika dan workshop bersama para penonton untuk membuat AI Chatbot dan AI Voice Chat.')">
-              <div class="event-thumb" style="overflow: hidden; padding: 0;">
-                <img loading="lazy" decoding="async" src="images/events/botika.png" alt="Botika"
-                  style="width: 100%; height: 100%; object-fit: cover;">
-              </div>
-              <div class="event-body">
-                <div class="event-meta">
-                  <span>2026</span>
-                  <span class="event-status past">Selesai</span>
-                </div>
-                <div class="event-title">Seminar AI Chatbot PT Botika</div>
-                <div class="event-desc">Mengenal Omni Channel Chatbot bersama PT Botika.</div>
               </div>
             </div>
           </div>
