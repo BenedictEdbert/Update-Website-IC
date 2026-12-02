@@ -501,7 +501,7 @@
       <!-- PANEL: EVENTS (semua yang tadinya ada) -->
       <div class="events-panel" id="panel-events" role="tabpanel" aria-labelledby="tab-btn-events">
         <div class="events-layout reveal">
-          <!-- FEATURED: Event terakhir (kiri besar) -->
+          <!-- FEATURED: Event teratas (kiri besar) -->
           <div class="event-featured" id="featured-container" style="transition: opacity 0.3s ease;">
             <!-- Mute/Unmute Button -->
             <!-- Perubahan: Membuat video lebih ringan dengan menghilangkan transition dan blur tombol mute -->
@@ -512,7 +512,7 @@
             <div class="event-thumb"
               style="background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 0;">
               <!-- Perubahan: Membuat video lebih ringan dengan mempreload metadatanya -->
-              <video id="featured-video" src="images/events/pizzahutphi.mp4" poster="images/events/pizza-hut.jpg"
+              <video id="featured-video" src="images/events/recap_ptbotika_rev2.mp4" poster="images/events/botika.png"
                 preload="metadata" loop muted playsinline disablepictureinpicture
                 style="width: 100%; height: 100%;"></video>
             </div>
@@ -521,10 +521,8 @@
                 <span id="featured-year">2026</span>
                 <span class="event-status past" id="featured-status">Selesai</span>
               </div>
-              <div class="event-title" id="featured-title">Seminar Tech & Talk: Pizza Hut Indonesia</div>
-              <div class="event-desc" id="featured-desc">Seminar Tech & Talk "Build Apps, Build Yourself" bersama Pizza
-                Hut Indonesia — berbagi pengetahuan tentang teknologi dan industri untuk mempersiapkan mahasiswa
-                menghadapi tantangan dunia kerja digital.</div>
+              <div class="event-title" id="featured-title">Seminar & Workshop AI Chatbot Bersama PT Botika</div>
+              <div class="event-desc" id="featured-desc">Seminar mengenal Omni Channel Chatbot bersama PT Botika dan workshop bersama para penonton untuk membuat AI Chatbot dan AI Voice Chat.</div>
             </div>
           </div>
           <!-- SIDEBAR: Cards lainnya (kanan, bisa scroll) -->
@@ -532,7 +530,7 @@
             <!-- Perubahan 30 November 2026: Ditambah Event Card Botika -->
             <!-- Card 4: Botika -->
             <div class="event-card reveal" style="cursor: pointer;"
-              onclick="changeFeaturedEvent('images/events/recap_ptbotika_rev2.mp4', '2026', 'Selesai', 'past', 'Seminar AI Chatbot Bersama PT Botika', 'Seminar mengenal Omni Channel Chatbot bersama PT Botika dan workshop bersama para penonton untuk membuat AI Chatbot dan AI Voice Chat.')">
+              onclick="changeFeaturedEvent('images/events/recap_ptbotika_rev2.mp4', '2026', 'Selesai', 'past', 'Seminar & Workshop AI Chatbot Bersama PT Botika', 'Seminar mengenal Omni Channel Chatbot bersama PT Botika dan workshop bersama para penonton untuk membuat AI Chatbot dan AI Voice Chat.')">
               <div class="event-thumb" style="overflow: hidden; padding: 0;">
                 <img loading="lazy" decoding="async" src="images/events/botika.png" alt="Botika"
                   style="width: 100%; height: 100%; object-fit: cover;">
@@ -542,7 +540,7 @@
                   <span>2026</span>
                   <span class="event-status past">Selesai</span>
                 </div>
-                <div class="event-title">Seminar AI Chatbot PT Botika</div>
+                <div class="event-title">Seminar & Workshop AI Chatbot Bersama PT Botika</div>
                 <div class="event-desc">Mengenal Omni Channel Chatbot bersama PT Botika.</div>
               </div>
             </div>
@@ -605,7 +603,7 @@
       <!-- PANEL: ACTIVITIES -->
       <div class="events-panel" id="panel-activities" role="tabpanel" aria-labelledby="tab-btn-activities" hidden>
         <div class="events-layout">
-          <!-- FEATURED: Event terakhir (kiri besar) -->
+          <!-- FEATURED: Activity teratas (kiri besar) -->
           <div class="event-featured" id="act-featured-container" style="transition: opacity 0.3s ease;">
             <!-- Mute/Unmute Button -->
             <!-- Perubahan: Membuat video lebih ringan dengan menghilangkan transition dan blur tombol mute -->
@@ -625,14 +623,14 @@
                 <span id="act-featured-year">2026</span>
                 <span class="event-status past" id="act-featured-status">Selesai</span>
               </div>
-              <div class="event-title" id="act-featured-title">Pelantikan Pengurus IC Periode 26/27</div>
+              <div class="event-title" id="act-featured-title">Pelantikan IC Periode 26/27</div>
               <div class="event-desc" id="act-featured-desc">Pelantikan pengurus IC baru dan mengawali kepengurusan IC
-                periode 2026/2027.</div>
+                periode 2026/2027 secara resmi.</div>
             </div>
           </div>
           <!-- SIDEBAR: Cards lainnya (kanan, bisa scroll) -->
           <div class="events-sidebar">
-            <!-- Card 1: Pelantikan Periode 26/27 -->
+            <!-- Card 4: Pelantikan Periode 26/27 -->
             <div class="event-card" style="cursor: pointer;"
               onclick="changeFeaturedActivity('images/activities/pelantikan2627.mp4', '2026', 'Selesai', 'past', 'Pelantikan IC Periode 26/27', 'Pelantikan pengurus IC baru dan mengawali kepengurusan IC periode 2026/2027 secara resmi.')">
               <div class="event-thumb" style="overflow: hidden; padding: 0;">
@@ -649,24 +647,23 @@
                 <div class="event-desc">Melantik pengurus baru dan mengawali IC periode 2026/2027.</div>
               </div>
             </div>
-            <!-- Card 2: Welcome Party IC 2026 -->
+            <!-- Card 3: Welcome Party IC 2026 -->
             <div class="event-card" style="cursor: pointer;"
-              onclick="changeFeaturedActivity('images/activities/wp26.mp4', '2026', 'Selesai', 'past', 'Welcome Party IC', 'Welcome Party Hima SI/TI adalah di mana kita bisa ketemu, kenalan, dan seru-seruan bersama temen-temen angkatan baru. Menjadi awal perjalanan seru di kampus dan HIMA IC.')">
+              onclick="changeFeaturedActivity('images/activities/wp26.mp4', '2026', 'Selesai', 'past', 'Welcome Party IC 2026', 'Welcome Party Hima SI/TI adalah di mana kita bisa ketemu, kenalan, dan seru-seruan bersama temen-temen angkatan baru. Menjadi awal perjalanan seru di kampus dan HIMA IC.')">
               <div class="event-thumb" style="overflow: hidden; padding: 0;">
-                <!-- Perubahan: Menambah decoding="async" pada meringankan image -->
                 <img loading="eager" fetchpriority="low" decoding="async" src="images/activities/wp26.jpg"
-                  alt="Welcome Party 2026" style="width: 100%; height: 100%; object-fit: cover;">
+                  alt="Welcome Party IC 2026" style="width: 100%; height: 100%; object-fit: cover;">
               </div>
               <div class="event-body">
                 <div class="event-meta">
                   <span>2026</span>
                   <span class="event-status past">Selesai</span>
                 </div>
-                <div class="event-title">Welcome Party IC</div>
+                <div class="event-title">Welcome Party IC 2026</div>
                 <div class="event-desc">Merajut kebersamaan dan menyambut generasi informatika baru.</div>
               </div>
             </div>
-            <!-- Card 3: HIMA Fest 2026 -->
+            <!-- Card 2: HIMA Fest 2026 -->
             <div class="event-card" style="cursor: pointer;"
               onclick="changeFeaturedActivity('images/activities/hima_fest26.mp4', '2026', 'Selesai', 'past', 'HIMA Fest 2026', 'HIMA Fest adalah di mana kita jualan jajanan dan minuman segar, serta berbicara langsung dengan teman-teman maba.')">
               <div class="event-thumb" style="overflow: hidden; padding: 0;">
@@ -683,7 +680,7 @@
                 <div class="event-desc">Menjual jajanan dan menyambut teman - teman maba.</div>
               </div>
             </div>
-            <!-- Card 4: HIMA Session 2026 -->
+            <!-- Card 1: HIMA Session 2026 -->
             <div class="event-card" style="cursor: pointer;"
               onclick="changeFeaturedActivity('images/activities/hima_sess26.mp4', '2026', 'Selesai', 'past', 'HIMA Session 2026', 'Maba-Maba HIMA IC melihat langsung keseruan program kerja, fasilitas, sampai pengenalan keluarga besar HIMA Sistem Informasi & Teknik Informatika IBIKKG serta dosen-dosennya.')">
               <div class="event-thumb" style="overflow: hidden; padding: 0;">

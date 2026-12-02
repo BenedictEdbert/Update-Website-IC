@@ -844,6 +844,75 @@ window.changeFeaturedActivity = function (videoSrc, year, status, statusClass, t
   }, 300);
 };
 
+// Perubahan: Menjadikan video & detail dari card teratas di Events dan Activities sebagai default secara otomatis
+function setDefaultFeaturedFromTopCard({ panelId, fnName, videoId, yearId, statusId, titleId, descId }) {
+  const panel = document.getElementById(panelId);
+  if (!panel) return;
+
+  const firstCard = panel.querySelector('.events-sidebar .event-card');
+  const video = document.getElementById(videoId);
+  if (!firstCard || !video) return;
+
+  const thumbImg = firstCard.querySelector('.event-thumb img');
+  if (thumbImg && thumbImg.getAttribute('src')) {
+    video.setAttribute('poster', thumbImg.getAttribute('src'));
+  }
+
+  let capturedArgs = null;
+  if (typeof window[fnName] === 'function') {
+    const originalFn = window[fnName];
+    window[fnName] = function (...args) {
+      capturedArgs = args;
+    };
+    try {
+      firstCard.click();
+    } finally {
+      window[fnName] = originalFn;
+    }
+  }
+
+  if (!capturedArgs) return;
+  const [videoSrc, year, statusText, statusClass, title, desc] = capturedArgs;
+
+  if (video.getAttribute('src') !== videoSrc) {
+    video.setAttribute('src', videoSrc);
+    video.load();
+  }
+
+  const yearEl = document.getElementById(yearId);
+  const statusEl = document.getElementById(statusId);
+  const titleEl = document.getElementById(titleId);
+  const descEl = document.getElementById(descId);
+
+  if (yearEl) yearEl.textContent = year;
+  if (statusEl) {
+    statusEl.textContent = statusText;
+    statusEl.className = `event-status ${statusClass}`;
+  }
+  if (titleEl) titleEl.textContent = title;
+  if (descEl) descEl.textContent = desc;
+}
+
+setDefaultFeaturedFromTopCard({
+  panelId: 'panel-events',
+  fnName: 'changeFeaturedEvent',
+  videoId: 'featured-video',
+  yearId: 'featured-year',
+  statusId: 'featured-status',
+  titleId: 'featured-title',
+  descId: 'featured-desc'
+});
+
+setDefaultFeaturedFromTopCard({
+  panelId: 'panel-activities',
+  fnName: 'changeFeaturedActivity',
+  videoId: 'act-featured-video',
+  yearId: 'act-featured-year',
+  statusId: 'act-featured-status',
+  titleId: 'act-featured-title',
+  descId: 'act-featured-desc'
+});
+
 // Video hanya main saat panel Activities terlihat (hemat performa)
 (function () {
   const video = document.getElementById('act-featured-video');
